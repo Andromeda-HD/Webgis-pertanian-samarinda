@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <link rel="stylesheet" href="./resources/ol.css">
+    <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+    <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+    <link rel="stylesheet" href="./resources/qgis2web.css">
+
+    <style>
+        html, body {
+            background-color: #ffffff;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-control {
+            background-color: rgba(255,255,255,.4)!important;
+            padding: 2px!important;
+        }
+        #layerSelect {
+            position: absolute;
+            top: 10px;
+            left: 60px;
+            z-index: 1000;
+            padding: 6px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+<select id="layerSelect">
+    <option value="Padi2022">Padi 2022</option>
+    <option value="Padi2023">Padi 2023</option>
+    <option value="Padi2024">Padi 2024</option>
+    <option value="Padi2025">Padi 2025</option>
+    <option value="Jagung2022">Jagung 2022</option>
+    <option value="Jagung2023">Jagung 2023</option>
+    <option value="Jagung2024">Jagung 2024</option>
+    <option value="Jagung2025">Jagung 2025</option>
+</select>
+
+<div id="map">
+    <div id="popup" class="ol-popup">
+        <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+        <div id="popup-content"></div>
+    </div>
+</div>
+
+<script src="resources/qgis2web_expressions.js"></script>
+<script src="resources/proj4.js"></script>
+<script>
+    proj4.defs(
+        'EPSG:23890',
+        '+proj=utm +zone=50 +south +a=6378160 +rf=298.247 +units=m +no_defs'
+    );
+</script>
+<script src="./resources/functions.js"></script>
+<script src="./resources/ol.js"></script>
+<script src="./resources/ol-layerswitcher.js"></script>
+<script src="resources/photon-geocoder-autocomplete.min.js"></script>
+
+<script src="layers/Jagung2025_0.js"></script>
+<script src="layers/Jagung2024_1.js"></script>
+<script src="layers/Jagung2023_2.js"></script>
+<script src="layers/Jagung2022_3.js"></script>
+<script src="layers/Padi2025_4.js"></script>
+<script src="layers/Padi2024_5.js"></script>
+<script src="layers/Padi2023_6.js"></script>
+<script src="layers/Padi2022_7.js"></script>
+
+<script src="styles/Jagung2025_0_style.js"></script>
+<script src="styles/Jagung2024_1_style.js"></script>
+<script src="styles/Jagung2023_2_style.js"></script>
+<script src="styles/Jagung2022_3_style.js"></script>
+<script src="styles/Padi2025_4_style.js"></script>
+<script src="styles/Padi2024_5_style.js"></script>
+<script src="styles/Padi2023_6_style.js"></script>
+<script src="styles/Padi2022_7_style.js"></script>
+
+<script src="./layers/layers.js"></script>
+<script src="./resources/Autolinker.min.js"></script>
+<script src="./resources/qgis2web.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const layerMap = {
+        Jagung2025: lyr_Jagung2025_0,
+        Jagung2024: lyr_Jagung2024_1,
+        Jagung2023: lyr_Jagung2023_2,
+        Jagung2022: lyr_Jagung2022_3,
+        Padi2025: lyr_Padi2025_4,
+        Padi2024: lyr_Padi2024_5,
+        Padi2023: lyr_Padi2023_6,
+        Padi2022: lyr_Padi2022_7
+    };
+
+    Object.values(layerMap).forEach(layer => layer.setVisible(false));
+    layerMap.Padi2022.setVisible(true);
+
+    const selector = document.getElementById("layerSelect");
+    selector.value = "Padi2022";
+
+    selector.addEventListener("change", function () {
+        Object.values(layerMap).forEach(layer => layer.setVisible(false));
+        layerMap[this.value].setVisible(true);
+    });
+
+});
+</script>
+
+</body>
+</html>
